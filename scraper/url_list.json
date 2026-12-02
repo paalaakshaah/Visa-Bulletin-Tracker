@@ -994,5 +994,17 @@
     "month": 10,
     "month_name": "october",
     "url": "https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2027/visa-bulletin-for-october-2026.html"
+  },
+  {
+    "year": 2026,
+    "month": 11,
+    "month_name": "november",
+    "url": "https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2027/visa-bulletin-for-november-2026.html"
+  },
+  {
+    "year": 2026,
+    "month": 12,
+    "month_name": "december",
+    "url": "https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2027/visa-bulletin-for-december-2026.html"
   }
 ]

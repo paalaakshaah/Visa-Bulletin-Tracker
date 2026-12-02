@@ -1,6 +1,10 @@
 import { NextResponse } from 'next/server';
 import { getDb } from '../../../lib/db';
 
+// Always read the DB at request time so newly added bulletins show up
+// without a rebuild (otherwise Next.js prerenders this route at build).
+export const dynamic = 'force-dynamic';
+
 // GET /api/meta
 // Returns the list of available bulletin months, categories, and
 // chargeability areas, so the frontend can populate its filter dropdowns.

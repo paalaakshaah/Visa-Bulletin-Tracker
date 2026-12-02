@@ -1,7 +1,7 @@
 # U.S. Visa Bulletin Tracker
 
 A complete pipeline for tracking and visualizing U.S. Department of State Visa
-Bulletin data, January 2013 &ndash; August 2026: a Python scraper, a SQLite
+Bulletin data, January 2013 &ndash; December 2026: a Python scraper, a SQLite
 database (already populated with the full historical run), and a Next.js +
 Tailwind dashboard/trend-chart frontend.
 
@@ -9,12 +9,12 @@ Tailwind dashboard/trend-chart frontend.
 scraper/          Python scraper (requests + BeautifulSoup) + parser used to build the DB
   scraper.py       Standalone scraper: fetch -> parse -> load into SQLite
   parser.py        Variant used to build this bundle from pre-fetched raw_bulletins/*.md
-  url_list.json    The exact 164 URLs (Jan 2013 - Aug 2026) with the Oct/Nov/Dec fiscal-year rule applied
+  url_list.json    The exact 168 URLs (Jan 2013 - Dec 2026) with the Oct/Nov/Dec fiscal-year rule applied
 db/
   schema.sql                  SQLite DDL (tables, indexes, seed data, flattened view)
-  visa_bulletin_2013_2026.db  Pre-built database, ~21,500 rows, ready to use
+  visa_bulletin_2013_2026.db  Pre-built database, ~22,200 rows, ready to use
 raw_bulletins/     Trimmed source excerpts (one .md per month) used to build the DB
-frontend/          Next.js 14 + Tailwind + Recharts app (dashboard + trend charts)
+frontend/          Next.js 14 + Tailwind + Recharts app (dashboard + trend charts)˜˜
 ```
 
 ## 1. The data
@@ -54,8 +54,8 @@ See `db/schema.sql` for the full DDL. Summary:
 - `visa_dates` &mdash; the actual data: `(bulletin_id, category_id, area_id, table_type)` &rarr; `status`, `priority_date`, `raw_value`
 - `visa_dates_flat` &mdash; a view joining everything into flat, query-ready columns (`bulletin_date`, `category`, `chargeability_area`, `table_type`, `priority_date`, ...) for easy reporting/ad-hoc SQL
 
-`db/visa_bulletin_2013_2026.db` is already populated with all 164 months
-(~21,500 data points). You don't need to re-run the scraper to use the
+`db/visa_bulletin_2013_2026.db` is already populated with all 168 months
+(~22,200 data points). You don't need to re-run the scraper to use the
 frontend -- `frontend/data/visa_bulletin.db` is already a ready-to-use copy
 of the same database.
 
